@@ -154,3 +154,9 @@ footer.site a { color: var(--ink2); }
   body.print-cheat .home-head .answer, body.print-cheat .demo, body.print-cheat .topics, body.print-cheat .hint { display: none; }
   body.print-cheat .cheat .g { font-size: 1.7rem; }
 }
+
+/* NoteScan-Hinweis im Testmodus */
+.notescan .ns-test { color: var(--ink); margin-top: .7rem; }
+.ns-steps { margin: .2rem 0 0; padding-left: 1.3rem; color: var(--ink2); }
+.ns-steps li { margin-bottom: .3rem; }
+.ns-steps a { font-weight: 600; }
