@@ -51,6 +51,11 @@ main { padding: 1.4rem 0 3rem; }
 h1 { font-size: clamp(2rem, 1.35rem + 3.2vw, 3.1rem); line-height: 1.08; font-weight: 650; font-stretch: 85%; letter-spacing: -.015em; margin: 0 0 1.1rem; text-wrap: balance; }
 h2 { font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.7rem); line-height: 1.2; font-weight: 650; font-stretch: 90%; margin: 2.6rem 0 .8rem; text-wrap: balance; }
 .h-sign { font-family: "Bravura Signs"; font-size: 3.6rem; line-height: 1; color: var(--accent); display: block; height: 3.2rem; margin: .2rem 0 .6rem; white-space: nowrap; }
+.h-sign .acc-big { font-size: 1.4em; display: inline-block; transform: translateY(-.24em); }
+.h-sign .ts { display: inline-block; position: relative; width: .62em; height: 1em; font-size: .85em; vertical-align: top; }
+.h-sign .ts span { position: absolute; left: 0; line-height: 1; }
+.h-sign .ts span:first-child { top: -.27em; }
+.h-sign .ts span:last-child { top: .28em; }
 .h-sign .w { font-size: 2.3rem; font-style: italic; vertical-align: .2em; }
 .h-sign .volta { font-family: var(--sans); font-size: 1.15rem; border-width: 3px; padding: .05rem 2.4rem 0 .35rem; margin: .7rem .35rem 0 0; vertical-align: top; }
 .answer { font-size: 1.2rem; line-height: 1.55; margin: 0; padding: 1rem 1.2rem; background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
@@ -249,3 +254,7 @@ table.data td:last-child { }
 .related a strong, .related a > span:not(.thumb) { padding: 0 .3rem; }
 .thumb { display: block; background: var(--paper); border-radius: 10px; padding: .5rem .7rem; margin-bottom: .75rem; }
 .thumb img { display: block; width: 100%; height: 84px; object-fit: contain; }
+.thumb .sig { display: block; width: 100%; height: 140px; }
+.thumb .sig .b { font-family: "Bravura Signs"; }
+.thumb .sig .t { font-family: Georgia, "Times New Roman", serif; }
+@media (prefers-color-scheme: dark) { .thumb .sig [fill="#2B4BDB"] { fill: #2B4BDB; } }
