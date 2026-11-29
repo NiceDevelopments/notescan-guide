@@ -3,12 +3,22 @@
 @font-face { font-family: "Bravura Signs"; src: url("../fonts/bravura-signs.woff2") format("woff2"); font-display: block; }
 
 :root {
-  --bg: #f2f3f5; --surface: #fff; --raised: #e8eaee;
-  --ink: #16181d; --ink2: #5d6370; --ink3: #8a909b; --line: #dadde2;
-  --accent: #2b4bdb; --on-accent: #fff; --accent-soft: #e2e7fb;
-  --paper: #fff; --paper-ink: #16181d;
+  /* hell: warmes Notenpapier statt reinem Weiß (Gideon 29.11.: Hellmodus blendet) */
+  --bg: #f3efe6; --surface: #faf8f2; --raised: #ebe6da;
+  --ink: #24221e; --ink2: #5e5950; --ink3: #8a8478; --line: #e2dccf;
+  --accent: #2b4bdb; --on-accent: #fff; --accent-soft: #e3e6f6;
+  --paper: #fffdf7; --paper-ink: #1d1c19;
   --radius: 14px; --wrap: 46rem;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* dunkel: folgt der Geräteeinstellung; Noten bleiben gedämpftes Papier */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121418; --surface: #1a1d23; --raised: #252932;
+    --ink: #e6e3dc; --ink2: #a8a499; --ink3: #7d796f; --line: #2c3038;
+    --accent: #8297ff; --on-accent: #0e1014; --accent-soft: #232a45;
+    --paper: #e9e4d8;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -160,3 +170,21 @@ footer.site a { color: var(--ink2); }
 .ns-steps { margin: .2rem 0 0; padding-left: 1.3rem; color: var(--ink2); }
 .ns-steps li { margin-bottom: .3rem; }
 .ns-steps a { font-weight: 600; }
+
+/* Sprungbogen-Wegweiser + Spielkopf (Probebau 29.11.) */
+.score { position: relative; padding-top: 2.8rem; padding-bottom: .8rem; }
+.score svg.jumps { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; max-width: none; }
+.jumps .arc { fill: none; stroke: #2b4bdb; stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .45s; }
+.jumps .pfeil { fill: #2b4bdb; }
+.jumps .arc.live { opacity: 1; transition: opacity .12s; }
+.jumps .arc-label { opacity: 0; transition: opacity .45s; font: 650 13px var(--sans); fill: #2b4bdb; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.jumps .arc-label.live { opacity: 1; transition: opacity .12s; }
+.jumps .head { opacity: 0; transition: opacity .2s; }
+.jumps .head.on { opacity: 1; }
+.jumps .head line { stroke: #16181d; stroke-width: 2.5; stroke-linecap: round; opacity: .75; }
+.jumps .head circle { fill: #16181d; stroke: var(--paper); stroke-width: 2.5; }
+/* Bühne: Notenbeispiel als Hauptsache */
+.ex { border-radius: 20px; box-shadow: 0 1px 2px rgba(22,24,29,.04), 0 12px 32px -18px rgba(22,24,29,.25); border-color: var(--line); }
+.score { padding-left: 1.2rem; padding-right: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .jumps .head { transition: none; } }
+@media print { .score svg.jumps { display: none; } }
