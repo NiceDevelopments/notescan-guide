@@ -206,6 +206,28 @@
   var figs = document.querySelectorAll("figure.ex");
   for (var i = 0; i < figs.length; i++) setup(figs[i]);
 
+  // Teilen: Web Share (Handy), sonst Link kopieren; ohne beides bleibt der Knopf verborgen
+  var sb = document.querySelector(".share-btn");
+  if (sb) {
+    var msg = sb.parentNode.querySelector(".share-msg");
+    sb.parentNode.hidden = false;
+    sb.addEventListener("click", function () {
+      var data = { title: sb.getAttribute("data-title"), url: sb.getAttribute("data-url") };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      function ok() { msg.textContent = sb.getAttribute("data-done"); setTimeout(function () { msg.textContent = ""; }, 3000); }
+      function fallback() {  // Zwischenablage gesperrt: alter Weg, sonst Link zum Selbstkopieren zeigen
+        var ta = document.createElement("textarea"); ta.value = data.url; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+        var done = false; try { done = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (done) { ok(); return; }
+        msg.textContent = ""; var inp = document.createElement("input"); inp.value = data.url; inp.readOnly = true;
+        inp.className = "share-url"; msg.appendChild(inp); inp.focus(); inp.select();
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(data.url).then(ok, fallback); else fallback();
+    });
+  }
+
   // Spickzettel drucken (Knopf erst sichtbar, wenn das Skript läuft)
   var pb = document.querySelector(".print-btn");
   if (pb && window.print) {
