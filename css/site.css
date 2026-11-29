@@ -10,14 +10,6 @@
   --radius: 14px; --wrap: 46rem;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1014; --surface: #171a20; --raised: #21252d;
-    --ink: #eceef2; --ink2: #a3a9b4; --ink3: #7a808c; --line: #2a2e36;
-    --accent: #8297ff; --on-accent: #0e1014; --accent-soft: #1e2540;
-    --paper: #f7f7f4;
-  }
-}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -64,10 +56,12 @@ strong { font-weight: 650; }
 .score svg { display: block; width: 100%; height: auto; }
 .score svg.narrow { display: none; }
 @media (max-width: 560px) { .score svg.wide { display: none; } .score svg.narrow { display: block; } }
-.score svg g.measure.on g.note, .score svg g.measure.on g.rest, .score svg g.measure.on g.notehead { fill: #2b4bdb; stroke: #2b4bdb; color: #2b4bdb; }
-/* Der klingende Takt wird ganz blau (Notenlinien, Taktstriche, Zeichen), nicht nur die Notenköpfe */
-.score svg g.measure.on { color: #2b4bdb; fill: #2b4bdb; }
-.score svg g.measure.on g.staff > path { stroke-width: 22; }
+/* Klingender Takt: Linien und Taktstriche hellblau; klingende Note kräftig blau (Gideon 29.11.) */
+.score svg g.measure.on { color: #8fa2f0; fill: #8fa2f0; }
+.score svg g.measure.on g.staff > path { stroke-width: 20; }
+.score svg g.measure.on g.note, .score svg g.measure.on g.rest { color: #16181d; fill: #16181d; stroke: #16181d; }
+.score svg g.measure.on g.note.now, .score svg g.measure.on g.rest.now { color: #2b4bdb; fill: #2b4bdb; stroke: #2b4bdb; }
+.score svg g.note.now g.notehead use { stroke: #2b4bdb; stroke-width: 70; }
 .score svg g.measure { transition: opacity .15s, color .12s, fill .12s; }
 .ex.playing .score svg g.measure:not(.on) g.note { opacity: .55; }
 .ex-bar { display: flex; gap: 1rem; align-items: center; padding: .9rem 1rem; border-top: 1px solid var(--line); flex-wrap: wrap; }

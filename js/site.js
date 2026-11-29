@@ -6,9 +6,10 @@
     var btn = fig.querySelector(".play");
     var times = JSON.parse(fig.dataset.times);
     var order = JSON.parse(fig.dataset.order);
+    var onsets = JSON.parse(fig.dataset.onsets || "[]");
     var svgs = fig.querySelectorAll(".score svg");
     var chips = fig.querySelectorAll(".order li");
-    var audio = null, raf = 0, last = -1;
+    var audio = null, raf = 0, last = -1, lastNote = "";
 
     function mark(i) {
       if (i === last) return;
@@ -23,10 +24,32 @@
       }
     }
 
+    // Die gerade klingende Note (oder Pause) im aktiven Takt hervorheben
+    function markNote(i, t) {
+      var n = -1;
+      if (i >= 0) {
+        var row = onsets[order[i] - 1] || [];
+        for (var k = 0; k < row.length; k++) if (t - times[i] >= row[k] - 0.02) n = k;
+      }
+      var key = i + ":" + n;
+      if (key === lastNote) return;
+      lastNote = key;
+      for (var s = 0; s < svgs.length; s++) {
+        var old = svgs[s].querySelectorAll(".now");
+        for (var o = 0; o < old.length; o++) old[o].classList.remove("now");
+        if (i < 0 || n < 0) continue;
+        var m = svgs[s].querySelectorAll("g.measure")[order[i] - 1];
+        if (!m) continue;
+        var ev = m.querySelectorAll("g.note, g.rest");
+        if (ev[n]) ev[n].classList.add("now");
+      }
+    }
+
     function tick() {
       var t = audio.currentTime, i = -1;
       for (var k = 0; k < times.length; k++) if (t >= times[k]) i = k;
       mark(i);
+      markNote(i, t);
       raf = requestAnimationFrame(tick);
     }
 
@@ -36,6 +59,7 @@
       fig.classList.remove("playing");
       btn.setAttribute("aria-pressed", "false");
       mark(-1);
+      markNote(-1, 0);
       if (current === stop) current = null;
     }
 
