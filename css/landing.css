@@ -139,3 +139,10 @@ html, body { overflow-x: clip; }
 .belt a { grid-template-rows: auto auto 1fr auto; }
 .belt .thumb { display: block; background: #fffdf7; border-radius: 10px; padding: .4rem .6rem; margin-bottom: .6rem; }
 .belt .thumb img { display: block; width: 100%; height: 72px; object-fit: contain; }
+
+/* Leiste per Skript (29.11.): kein CSS-Laufband, Maus hält an, Ziehen schiebt */
+.marquee.js-belt { cursor: grab; user-select: none; -webkit-user-select: none; }
+.marquee.js-belt .belt { animation: none; will-change: transform; }
+.marquee.js-belt.dragging { cursor: grabbing; }
+.marquee.js-belt.dragging a { pointer-events: none; }
+.marquee.js-belt img, .marquee.js-belt svg { -webkit-user-drag: none; }

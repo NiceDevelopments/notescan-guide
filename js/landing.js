@@ -76,3 +76,45 @@
   addEventListener("resize", init);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(init);
 })();
+
+// Notenlehre-Leiste (Gideon 29.11.): läuft langsam, hält nur an, solange die Maus darüber ist;
+// gedrückt halten und ziehen schiebt sie von Hand. Ein Klick nach dem Ziehen öffnet keine Karte.
+(function () {
+  var mq = document.querySelector(".marquee"), belt = mq && mq.querySelector(".belt");
+  if (!belt || !matchMedia("(hover: hover) and (pointer: fine)").matches) return; // Touch: wischen wie bisher
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dur = parseFloat(belt.style.animationDuration) || 400;
+  var x = 0, half = 0, hover = false, kb = false, drag = null, moved = false, last = 0;
+  mq.classList.add("js-belt");
+  function measure() { half = belt.scrollWidth / 2; }
+  function apply() { if (half) x = ((x % half) + half) % half; belt.style.transform = "translateX(" + (-x) + "px)"; }
+  function frame(t) {
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
+    if (!still && !hover && !kb && !drag && half) { x += (half / dur) * dt; apply(); }
+    requestAnimationFrame(frame);
+  }
+  mq.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+  mq.addEventListener("pointerleave", function () { hover = false; });
+  mq.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    drag = { sx: e.clientX, x0: x }; moved = false;
+  });
+  addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.sx;
+    if (!moved && Math.abs(dx) > 5) { moved = true; mq.classList.add("dragging"); }
+    if (moved) { x = drag.x0 - dx; apply(); }
+  });
+  addEventListener("pointerup", function () { drag = null; mq.classList.remove("dragging"); });
+  mq.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  mq.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  // Tastatur: fokussierte Karte ins Bild holen und stehen lassen
+  mq.addEventListener("focusin", function (e) {
+    var a = e.target.closest("a"); if (!a || !a.matches(":focus-visible")) return;
+    kb = true; var li = a.parentNode;
+    x = li.offsetLeft - mq.clientWidth / 2 + li.offsetWidth / 2; apply();
+  });
+  mq.addEventListener("focusout", function () { kb = false; });
+  addEventListener("resize", measure);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { measure(); apply(); requestAnimationFrame(frame); });
+})();
