@@ -207,3 +207,8 @@ table.data th[scope="row"] { font-weight: 650; white-space: nowrap; }
 .table-wrap + p, .table-wrap { margin-bottom: 1.2rem; }
 
 table.data .g { font-size: 2.3rem; line-height: 1; vertical-align: middle; }
+
+.rest-ico { vertical-align: middle; color: var(--ink); }
+table.data td:last-child { }
+.rest-ico { width: 66px; height: 42px; }
+.rest-ico g { color: var(--ink3); }
