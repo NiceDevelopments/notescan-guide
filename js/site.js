@@ -26,9 +26,6 @@
     // ---------- Überlagerung: Bögen und Spielkopf
     var over = el("svg", { "class": "jumps", "aria-hidden": "true" }, null);
     score.appendChild(over);
-    var defs = el("defs", {}, over);
-    var mk = el("marker", { id: "pfeil-" + fig.id, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
-    el("path", { d: "M0,0 L10,5 L0,10 z", "class": "pfeil" }, mk);
     var band = el("rect", { "class": "band", rx: 10, ry: 10, x: 0, y: 0, width: 0, height: 0 }, over);
     var arcLayer = el("g", {}, over);
     var head = el("g", { "class": "head" }, over);
@@ -66,14 +63,16 @@
         if (arcs[key]) return;
         var a = measureBox(j[1]), b = measureBox(j[2]);
         if (!a || !b) return;
-        var x1 = a.x2 - 4, y1 = a.top - 4, x2 = b.x1 + 8, y2 = b.top - 4;
+        var x1 = a.x2 - 4, y1 = a.top - 4, x2 = b.x1 + 8, y2 = b.top - 3;
         var lift = Math.max(26, Math.min(48, Math.abs(x2 - x1) * 0.18));
         var top = Math.min(y1, y2) - lift;
         var d = "M" + x1 + "," + y1 + " C" + x1 + "," + top + " " + x2 + "," + top + " " + x2 + "," + y2;
-        var p = el("path", { d: d, "class": "arc arc-" + j[3], "marker-end": "url(#pfeil-" + fig.id + ")" }, arcLayer);
+        var p = el("path", { d: d, "class": "arc arc-" + j[3] }, arcLayer);
+        // Pfeilspitze: eigener Winkel am Bogenende, zeigt senkrecht nach unten auf die Zielnote
+        var h = el("path", { d: "M" + (x2 - 6) + "," + (y2 - 8) + " L" + x2 + "," + y2 + " L" + (x2 + 6) + "," + (y2 - 8), "class": "arc arc-head" }, arcLayer);
         var t = el("text", { x: (x1 + x2) / 2, y: top + lift * 0.25 - 4, "class": "arc-label", "text-anchor": "middle" }, arcLayer);
         t.textContent = j[4];
-        arcs[key] = { path: p, label: t, len: p.getTotalLength() };
+        arcs[key] = { path: p, head: h, label: t, len: p.getTotalLength() };
       });
     }
 
@@ -92,9 +91,9 @@
     function fly(j) {
       var a = arcs[j[1] + "-" + j[2]];
       if (!a) return;
-      a.path.classList.add("live"); a.label.classList.add("live");
+      [a.path, a.head, a.label].forEach(function (e) { e.classList.add("live"); });
       clearTimeout(a.off);
-      a.off = setTimeout(function () { a.path.classList.remove("live"); a.label.classList.remove("live"); }, 1900);
+      a.off = setTimeout(function () { [a.path, a.head, a.label].forEach(function (e) { e.classList.remove("live"); }); }, 1900);
       if (reduce) return;
       flight = { a: a, start: performance.now() };
     }
@@ -165,7 +164,7 @@
       last = -1;
       markNote(-1, 0);
       placeHead(-1);
-      for (var k in arcs) { arcs[k].path.classList.remove("live"); arcs[k].label.classList.remove("live"); }
+      for (var k in arcs) [arcs[k].path, arcs[k].head, arcs[k].label].forEach(function (e) { e.classList.remove("live"); });
       if (current === stop) current = null;
     }
 

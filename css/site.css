@@ -172,7 +172,7 @@ footer.site a { color: var(--ink2); }
 .score { position: relative; padding-top: 2.8rem; padding-bottom: .8rem; }
 .score svg.jumps { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; max-width: none; }
 .jumps .arc { fill: none; stroke: #2b4bdb; stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .45s; }
-.jumps .pfeil { fill: #2b4bdb; }
+.jumps .arc-head { stroke-linejoin: round; }
 .jumps .arc.live { opacity: 1; transition: opacity .12s; }
 .jumps .arc-label { opacity: 0; transition: opacity .45s; font: 650 13px var(--sans); fill: #2b4bdb; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .jumps .arc-label.live { opacity: 1; transition: opacity .12s; }
