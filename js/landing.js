@@ -35,11 +35,23 @@
     var ev = measures[order[i] - 1].querySelectorAll("g.note, g.rest"); if (ev[k]) ev[k].classList.add("now");
   }
 
+  // Handy/Touch: keine festgehaltene Szene mehr – man scrollt frei drüber, die Noten laufen dabei nur mit (Gideon 29.11.).
+  var free = matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)");
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+
   function onScroll() {
     if (audioMode) return;
-    var r = stage.getBoundingClientRect(), h = stage.offsetHeight - innerHeight;
-    if (h <= 0) return;
-    show(Math.min(1, Math.max(0, -r.top / h)) * order.length);
+    var r = stage.getBoundingClientRect(), p;
+    if (free.matches) {
+      if (still.matches) { show(0); return; }
+      // 0 = Szene taucht unten auf, 1 = Szene ist oben verschwunden
+      p = (innerHeight - r.top) / (innerHeight + r.height);
+    } else {
+      var h = stage.offsetHeight - innerHeight;
+      if (h <= 0) return;
+      p = -r.top / h;
+    }
+    show(Math.min(1, Math.max(0, p)) * order.length);
   }
 
   function tick() {

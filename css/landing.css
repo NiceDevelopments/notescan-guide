@@ -39,6 +39,12 @@ html, body { overflow-x: clip; }
 .pin h2 em { font-style: normal; color: #8fa2ff; }
 .track { position: relative; align-self: center; height: min(34vh, 230px); }
 @media (max-width: 600px) { .track { height: 20vh; } }
+/* Handy/Touch: Szene nicht mehr festhalten, frei drüberscrollen; die Noten laufen per JS nur mit (Gideon 29.11.) */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .stage { height: auto; }
+  .pin { position: static; height: auto; padding: 4.5rem 0 3.5rem; gap: 2rem; }
+  .track { height: min(22vh, 170px); }
+}
 .track .rail { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
 .track .rail.jump { transition: transform .8s cubic-bezier(.65,0,.25,1); }
 .strip-svg { height: 100%; width: auto; max-width: none !important; display: block; }

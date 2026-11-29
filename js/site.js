@@ -124,6 +124,19 @@
       }
     }
 
+    // Ereignisse eines Takts in Spielfolge: nur obere Notenzeile, Akkord = ein Ereignis, ohne Vorschläge
+    function events(m) {
+      var st = m.querySelector("g.staff") || m;
+      var all = st.querySelectorAll("g.chord, g.note, g.rest"), out = [];
+      for (var k = 0; k < all.length; k++) {
+        var a = all[k];
+        if (a.hasAttribute("data-grace")) continue;
+        if (a.classList.contains("note") && a.parentNode.closest("g.chord")) continue;
+        out.push(a);
+      }
+      return out;
+    }
+
     function markNote(i, t) {
       var n = -1;
       if (i >= 0) {
@@ -139,8 +152,10 @@
         if (i < 0 || n < 0) continue;
         var m = svgs[s].querySelectorAll("g.measure")[order[i] - 1];
         if (!m) continue;
-        var ev = m.querySelectorAll("g.note, g.rest");
-        if (ev[n]) ev[n].classList.add("now");
+        var ev = events(m);
+        if (!ev[n]) continue;
+        var hit = ev[n].classList.contains("chord") ? ev[n].querySelectorAll("g.note") : [ev[n]];
+        for (var h = 0; h < hit.length; h++) hit[h].classList.add("now");
       }
     }
 
