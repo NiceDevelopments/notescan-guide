@@ -194,3 +194,5 @@ footer.site a { color: var(--ink2); }
 .pager a span { display: block; font-size: .8rem; color: var(--ink3); font-weight: 500; margin-bottom: .2rem; }
 .pager a:hover { border-color: var(--accent); }
 .pager .next { grid-column: 2; text-align: right; }
+
+header.site nav { display: flex; gap: 1.4rem; align-items: center; }
