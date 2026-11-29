@@ -196,3 +196,14 @@ footer.site a { color: var(--ink2); }
 .pager .next { grid-column: 2; text-align: right; }
 
 header.site nav { display: flex; gap: 1.4rem; align-items: center; }
+
+/* Tabellen in Lexikon-Seiten (ab Runde 2) */
+table.data { border-collapse: collapse; width: 100%; min-width: 26rem; }
+table.data caption { text-align: left; color: var(--ink2); font-size: .92rem; padding: .7rem .9rem 0; }
+table.data th, table.data td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data thead th { font-size: .82rem; color: var(--ink3); font-weight: 600; }
+table.data tbody tr:last-child > * { border-bottom: 0; }
+table.data th[scope="row"] { font-weight: 650; white-space: nowrap; }
+.table-wrap + p, .table-wrap { margin-bottom: 1.2rem; }
+
+table.data .g { font-size: 2.3rem; line-height: 1; vertical-align: middle; }
