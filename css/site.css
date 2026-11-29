@@ -66,13 +66,10 @@ strong { font-weight: 650; }
 .score svg { display: block; width: 100%; height: auto; }
 .score svg.narrow { display: none; }
 @media (max-width: 560px) { .score svg.wide { display: none; } .score svg.narrow { display: block; } }
-/* Klingender Takt: Linien und Taktstriche hellblau; klingende Note kräftig blau (Gideon 29.11.) */
-.score svg g.measure.on { color: #8fa2f0; fill: #8fa2f0; }
-.score svg g.measure.on g.staff > path { stroke-width: 20; }
-.score svg g.measure.on g.note, .score svg g.measure.on g.rest { color: #16181d; fill: #16181d; stroke: #16181d; }
-.score svg g.measure.on g.note.now, .score svg g.measure.on g.rest.now { color: #2b4bdb; fill: #2b4bdb; stroke: #2b4bdb; }
-.score svg g.note.now g.notehead use { stroke: #2b4bdb; stroke-width: 70; }
-.score svg g.measure { transition: opacity .15s, color .12s, fill .12s; }
+/* Klingende Note kräftig blau mit Leuchtschein; der Takt bekommt ein zartes Feld (Überlagerung), Linien bleiben schwarz (Gideon 29.11.) */
+.score svg g.measure.on g.note.now, .score svg g.measure.on g.rest.now { color: #2b4bdb; fill: #2b4bdb; stroke: #2b4bdb; filter: drop-shadow(0 0 5px rgba(43,75,219,.55)); }
+.score svg g.note.now g.notehead use { stroke: #2b4bdb; stroke-width: 60; }
+.score svg g.measure { transition: opacity .15s; }
 .ex.playing .score svg g.measure:not(.on) g.note { opacity: .55; }
 .ex-bar { display: flex; gap: 1rem; align-items: center; padding: .9rem 1rem; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .play { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.9rem; padding: 0 1.15rem 0 .9rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 600 1rem var(--sans); cursor: pointer; }
@@ -181,8 +178,10 @@ footer.site a { color: var(--ink2); }
 .jumps .arc-label.live { opacity: 1; transition: opacity .12s; }
 .jumps .head { opacity: 0; transition: opacity .2s; }
 .jumps .head.on { opacity: 1; }
-.jumps .head line { stroke: #16181d; stroke-width: 2.5; stroke-linecap: round; opacity: .75; }
-.jumps .head circle { fill: #16181d; stroke: var(--paper); stroke-width: 2.5; }
+.jumps .head line { display: none; }
+.jumps .band { fill: rgba(43,75,219,.09); opacity: 0; }
+.jumps .band.on { opacity: 1; }
+.jumps .head circle { fill: #2b4bdb; stroke: var(--paper); stroke-width: 2.5; }
 /* Bühne: Notenbeispiel als Hauptsache */
 .ex { border-radius: 20px; box-shadow: 0 1px 2px rgba(22,24,29,.04), 0 12px 32px -18px rgba(22,24,29,.25); border-color: var(--line); }
 .score { padding-left: 1.2rem; padding-right: 1.2rem; }

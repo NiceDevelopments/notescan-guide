@@ -29,6 +29,7 @@
     var defs = el("defs", {}, over);
     var mk = el("marker", { id: "pfeil-" + fig.id, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
     el("path", { d: "M0,0 L10,5 L0,10 z", "class": "pfeil" }, mk);
+    var band = el("rect", { "class": "band", rx: 10, ry: 10, x: 0, y: 0, width: 0, height: 0 }, over);
     var arcLayer = el("g", {}, over);
     var head = el("g", { "class": "head" }, over);
     var headLine = el("line", { x1: 0, y1: 0, x2: 0, y2: 0 }, head);
@@ -48,7 +49,7 @@
       var r = st.getBoundingClientRect(), mr = m.getBoundingClientRect();
       var first = m.querySelector("g.note, g.rest");
       var fx = first ? first.getBoundingClientRect().left - geo.ox - 10 : mr.left - geo.ox;
-      return { x1: Math.max(mr.left - geo.ox, fx), x2: mr.right - geo.ox, top: r.top - geo.oy, bottom: r.bottom - geo.oy };
+      return { x1: Math.max(mr.left - geo.ox, fx), mx1: mr.left - geo.ox, x2: mr.right - geo.ox, top: r.top - geo.oy, bottom: r.bottom - geo.oy };
     }
 
     function layout() {
@@ -76,16 +77,14 @@
       });
     }
 
-    function placeHead(i, t) {
-      if (i < 0) { head.classList.remove("on"); return; }
+    function placeHead(i) {
+      head.classList.remove("on");
+      if (i < 0) { band.classList.remove("on"); return; }
       var b = measureBox(order[i]);
       if (!b) return;
-      var f = Math.min(1, Math.max(0, (t - times[i]) / barLen));
-      var x = b.x1 + 6 + f * (b.x2 - b.x1 - 14);
-      headLine.setAttribute("x1", x); headLine.setAttribute("x2", x);
-      headLine.setAttribute("y1", b.top - 10); headLine.setAttribute("y2", b.bottom + 10);
-      headDot.setAttribute("cx", x); headDot.setAttribute("cy", b.top - 10);
-      head.classList.add("on");
+      band.setAttribute("x", b.mx1 + 2); band.setAttribute("width", Math.max(0, b.x2 - b.mx1 - 4));
+      band.setAttribute("y", b.top - 16); band.setAttribute("height", b.bottom - b.top + 32);
+      band.classList.add("on");
     }
 
     // Sprung: Bogen leuchtet auf, Punkt fliegt ihn entlang
@@ -105,7 +104,6 @@
       var e = 1 - Math.pow(1 - k, 3);
       var pt = flight.a.path.getPointAtLength(e * flight.a.len);
       headDot.setAttribute("cx", pt.x); headDot.setAttribute("cy", pt.y);
-      headLine.setAttribute("y1", -99); headLine.setAttribute("y2", -99);
       head.classList.add("on");
       if (k >= 1) flight = null;
       return true;
@@ -152,7 +150,8 @@
       for (var k = 0; k < times.length; k++) if (t >= times[k]) i = k;
       mark(i);
       markNote(i, t);
-      if (!stepFlight(now || performance.now())) placeHead(i, t);
+      placeHead(i);
+      stepFlight(now || performance.now());
       raf = requestAnimationFrame(tick);
     }
 
@@ -165,7 +164,7 @@
       mark(-1);
       last = -1;
       markNote(-1, 0);
-      placeHead(-1, 0);
+      placeHead(-1);
       for (var k in arcs) { arcs[k].path.classList.remove("live"); arcs[k].label.classList.remove("live"); }
       if (current === stop) current = null;
     }
