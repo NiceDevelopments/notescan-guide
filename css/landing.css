@@ -126,3 +126,8 @@ html, body { overflow-x: clip; }
   .belt li { scroll-snap-align: center; }
   .belt li[aria-hidden="true"] { display: none; }
 }
+
+/* Karussell: Notenausschnitt statt Einzelzeichen */
+.belt a { grid-template-rows: auto auto 1fr auto; }
+.belt .thumb { display: block; background: #fffdf7; border-radius: 10px; padding: .4rem .6rem; margin-bottom: .6rem; }
+.belt .thumb img { display: block; width: 100%; height: 72px; object-fit: contain; }
