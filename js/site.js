@@ -127,7 +127,7 @@
     function markNote(i, t) {
       var n = -1;
       if (i >= 0) {
-        var row = onsets[order[i] - 1] || [];
+        var row = onsets[i] || [];  // Einsätze je Durchgang (Fermate/Ritardando verschieben sie)
         for (var k = 0; k < row.length; k++) if (t - times[i] >= row[k] - 0.02) n = k;
       }
       var key = i + ":" + n;
