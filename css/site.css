@@ -266,3 +266,7 @@ table.data td:last-child { }
 .share-msg { color: var(--ink2); font-size: .95rem; }
 @media print { .share-row { display: none !important; } }
 .share-url { font: inherit; width: min(100%, 30rem); padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+/* Fotos (30.11.): ruhig, abgerundet, nicht größer als nötig */
+.photo { margin: 1.4rem 0 1.8rem; }
+.photo img { display: block; width: 100%; height: auto; max-height: 22rem; object-fit: cover; border-radius: var(--radius); }
+.photo.tall img { max-width: 20rem; max-height: 25rem; margin: 0 auto; }
