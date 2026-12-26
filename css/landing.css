@@ -147,3 +147,24 @@ html, body { overflow-x: clip; }
 .marquee.js-belt.dragging { cursor: grabbing; }
 .marquee.js-belt.dragging a { pointer-events: none; }
 .marquee.js-belt img, .marquee.js-belt svg { -webkit-user-drag: none; }
+
+/* ---------- Lieder mit Akkorden */
+.songs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.4rem 4rem; align-items: center; max-width: 60rem; margin: 2rem auto 0; }
+.songs figure { margin: 0; }
+.chordsheet { background: #fffdf7; color: #17181c; border-radius: 3px; padding: 2.2rem 2rem 2rem; transform: rotate(-1.5deg); box-shadow: 0 24px 44px -26px rgba(0,0,0,.5), 0 0 0 1px var(--line); }
+.chordsheet strong { display: block; font-size: 1.5rem; line-height: 1.2; }
+.chordsheet small { display: block; color: #5b6070; font-size: .9rem; margin: .2rem 0 .6rem; }
+.chordsheet .l { display: block; white-space: nowrap; font-size: clamp(.92rem, .8rem + .5vw, 1.08rem); line-height: 1.3; padding-top: 1.45em; }
+.chordsheet .c { position: relative; }
+.chordsheet .c::before { content: attr(data-c); position: absolute; left: 0; bottom: 1.2em; font-weight: 700; color: #2b4bdb; }
+.songs figcaption { text-align: center; color: var(--ink2); font-size: .95rem; margin-top: 1.4rem; }
+.songs dl { margin: 0; }
+.songs dt { font-weight: 650; font-size: 1.25rem; color: var(--ink); }
+.songs dd { margin: .25rem 0 1.3rem; color: var(--ink2); }
+.song-btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+.song-btns button { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.2rem; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font: inherit; font-weight: 650; cursor: pointer; }
+.song-btns button::before { content: ""; width: 0; height: 0; margin-right: .6rem; border: solid transparent; border-width: .38rem 0 .38rem .62rem; border-left-color: currentColor; }
+.song-btns button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.song-btns button[aria-pressed="true"]::before { width: .62rem; height: .7rem; border: solid currentColor; border-width: 0 .2rem; }
+.sec > .song-note { max-width: 44rem; margin: 2.4rem auto 0; }
+@media (max-width: 760px) { .songs { grid-template-columns: 1fr; gap: 2rem; } .chordsheet { padding: 1.6rem 1.3rem; } }

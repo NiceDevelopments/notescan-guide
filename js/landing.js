@@ -118,3 +118,17 @@
   addEventListener("resize", measure);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { measure(); apply(); requestAnimationFrame(frame); });
 })();
+
+// Lieder mit Akkorden: zwei Hörproben, immer nur eine gleichzeitig
+(function () {
+  var b = [].slice.call(document.querySelectorAll(".song-btns button")), cur = null;
+  function stop() { if (cur) { cur.a.pause(); cur.el.setAttribute("aria-pressed", "false"); cur = null; } }
+  b.forEach(function (el) {
+    var a = null;
+    el.addEventListener("click", function () {
+      var same = cur && cur.el === el; stop(); if (same) return;
+      if (!a) { a = new Audio(el.dataset.src); a.addEventListener("ended", stop); }
+      a.currentTime = 0; cur = { a: a, el: el }; el.setAttribute("aria-pressed", "true"); var me = cur; a.play().catch(function () { if (cur === me) stop(); });
+    });
+  });
+})();
