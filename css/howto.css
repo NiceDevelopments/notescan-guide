@@ -1,0 +1,27 @@
+/* Anleitungsseite „Noten fotografieren und abspielen“: drei Schritte mit App-Bildern */
+.howto { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.howto li { margin: 0; color: var(--ink2); }
+.howto .pic { display: flex; align-items: center; justify-content: center; height: 23rem; margin-bottom: 1rem; }
+.howto img { display: block; height: auto; width: 100%; max-width: 10.2rem; }
+.howto .st-scan img, .howto .st-play img { border: 6px solid #0b0d12; border-radius: 22px; }
+.howto .st-sheet img { max-width: 12rem; background: #fffdf7; border-radius: 3px; transform: rotate(-3deg); box-shadow: 0 0 0 1px var(--line), 0 18px 34px -24px rgba(0,0,0,.5); }
+.howto strong { display: block; font-size: 1.15rem; color: var(--ink); margin-bottom: .25rem; }
+.howto strong i { font-style: normal; color: var(--accent); margin-right: .35rem; }
+.howto-cta { margin: 0 0 2rem; }
+@media (max-width: 640px) {
+  .howto { grid-template-columns: 1fr; gap: 1.6rem; }
+  .howto li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 1.1rem; align-items: start; }
+  .howto .pic { height: auto; margin: 0; }
+  .howto .st-scan img, .howto .st-play img { border-width: 4px; border-radius: 16px; }
+}
+.shots { list-style: none; padding: 0; margin: 1.2rem 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.shots li { margin: 0; text-align: center; font-size: .95rem; color: var(--ink2); }
+.shots span { display: block; position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 10px; background: #4a4d52; margin-bottom: .4rem; border: 2px solid var(--line); }
+.shots img { display: block; width: 74%; height: auto; margin: 4% auto 0; }
+.shots .ok { color: var(--ink); font-weight: 650; }
+.shots .ok span { border-color: var(--accent); }
+.shots .tilt img { transform: perspective(260px) rotateX(38deg) rotateZ(-7deg); }
+.shots .shade span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 38%, rgba(0,0,0,.62) 52%); }
+.shots .blur img { filter: blur(2.5px); }
+@media (max-width: 480px) { .shots { grid-template-columns: 1fr 1fr; } }
+@media print { .howto-cta { display: none; } }
