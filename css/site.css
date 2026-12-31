@@ -293,3 +293,38 @@ table.data td:last-child { }
 .photo { margin: 1.4rem 0 1.8rem; }
 .photo img { display: block; width: 100%; height: auto; max-height: 22rem; object-fit: cover; border-radius: var(--radius); }
 .photo.tall img { max-width: 20rem; max-height: 25rem; margin: 0 auto; }
+
+/* Hörvergleich (31.12.): dieselbe geschriebene Note auf mehreren Instrumenten. Farbe zeigt nur, welche Karte gerade klingt. */
+.hear { margin: 1.4rem 0 1.6rem; }
+.hear .sig { display: block; width: 100%; height: auto; }
+.hear .sig .b { font-family: "Bravura Signs"; }
+.hear-pic { display: block; background: #fffdf7; border-radius: 10px; }
+.hear-top { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
+.hear-top .hear-pic { flex: 0 0 11.5rem; }
+.hear-top p { margin: 0; }
+.hear-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.hear-cards li { margin: 0; }
+.hear-card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: .7rem; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color .16s ease, transform .14s cubic-bezier(.23, 1, .32, 1); }
+.hear-card:active { transform: scale(.98); }
+.hear-card.on { border-color: var(--accent); }
+.hear-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+@media (hover: hover) and (pointer: fine) { .hear-card:hover { border-color: var(--accent); } }
+.hear-name { display: flex; align-items: center; gap: .4rem; font-weight: 650; line-height: 1.25; margin-bottom: .55rem; min-height: 2.5em; }
+.hear-name svg { flex: none; color: var(--accent); }
+.hear-tone { margin-top: .55rem; font-weight: 650; }
+.hear-dist { color: var(--ink2); font-size: .92rem; line-height: 1.35; }
+.hear-all { margin: .9rem 0 0; }
+.hear-all button { min-height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--bg); font: 650 1rem var(--sans); cursor: pointer; }
+.hear figcaption { margin-top: .7rem; font-size: .85rem; color: var(--ink2); }
+@media (max-width: 720px) { .hear-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hear-top .hear-pic { flex-basis: 8.5rem; } }
+@media (prefers-reduced-motion: reduce) { .hear-card { transition: none; } .hear-card:active { transform: none; } }
+article:has(.hear) table.data tbody th { white-space: normal; }
+@media (min-width: 721px) { article:has(.hear) table.data td:nth-child(3) { min-width: 15rem; } }
+/* Umrechnungstabelle (zwei Spalten) bleibt auch am Handy eine Tabelle */
+@media (max-width: 560px) {
+  article:has(.hear) table.data:not(:has(td:nth-child(3))) thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  article:has(.hear) table.data:not(:has(td:nth-child(3))) tbody tr { display: table-row; }
+  article:has(.hear) table.data:not(:has(td:nth-child(3))) :is(tbody th, tbody td) { display: table-cell; width: 50%; padding: .45rem .9rem; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  article:has(.hear) table.data:not(:has(td:nth-child(3))) tbody tr:last-child > * { border-bottom: 0; }
+  article:has(.hear) table.data:not(:has(td:nth-child(3))) tbody td::before { display: none; }
+}

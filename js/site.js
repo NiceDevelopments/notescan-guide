@@ -53,9 +53,15 @@
       var sv = visibleSvg();
       var sr = score.getBoundingClientRect();
       geo = { measures: sv.querySelectorAll("g.measure"), ox: sr.left - score.scrollLeft, oy: sr.top };
-      over.setAttribute("width", score.scrollWidth);
-      over.setAttribute("height", score.scrollHeight);
-      over.setAttribute("viewBox", "0 0 " + score.scrollWidth + " " + score.scrollHeight);
+      // Erst einklappen: sonst misst scrollHeight die Überlagerung selbst mit und sie wird nie wieder kleiner
+      over.style.display = "none";
+      // 2 px Luft: Schon ein aufgerundeter Pixel würde einen Scrollbalken auslösen (abgeschnitten wird nichts, overflow ist sichtbar)
+      var sw = score.scrollWidth > score.clientWidth ? score.scrollWidth : Math.floor(sr.width);
+      var sh = Math.max(0, Math.floor(score.getBoundingClientRect().height) - 2);
+      over.style.display = "";
+      over.setAttribute("width", sw);
+      over.setAttribute("height", sh);
+      over.setAttribute("viewBox", "0 0 " + sw + " " + sh);
       while (arcLayer.firstChild) arcLayer.removeChild(arcLayer.firstChild);
       arcs = {};
       jumps.forEach(function (j) {
@@ -200,11 +206,36 @@
     // Bögen gleich zeigen (Wegweiser auch ohne Abspielen); bei Größenänderung neu zeichnen
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout); else layout();
     var rt = 0;
-    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
+    var again = function () { clearTimeout(rt); rt = setTimeout(layout, 120); };
+    // Auch wenn der Kasten erst nach dem Laden seine endgültige Größe bekommt
+    if (window.ResizeObserver) new ResizeObserver(again).observe(score); else window.addEventListener("resize", again);
   }
 
   var figs = document.querySelectorAll("figure.ex");
   for (var i = 0; i < figs.length; i++) setup(figs[i]);
+
+  // Hörvergleich: Karte antippen spielt den Ton, „Alle nacheinander“ geht der Reihe nach durch
+  var hear = document.querySelector(".hear");
+  if (hear) {
+    var cards = [].slice.call(hear.querySelectorAll(".hear-card")), au = null, run = 0;
+    var clear = function () { cards.forEach(function (c) { c.classList.remove("on"); }); };
+    var tone = function (i, chain, id) {
+      if (current) current();  // laufendes Notenbeispiel anhalten
+      if (au) au.pause();
+      clear();
+      au = new Audio(cards[i].getAttribute("data-src"));
+      cards[i].classList.add("on");
+      if (chain && i + 1 < cards.length) setTimeout(function () { if (id === run) tone(i + 1, true, id); }, 2100);  // Nachhall nicht abwarten
+      else au.onended = function () { if (id === run) clear(); };
+      au.play().catch(function () { if (id === run) clear(); });
+    };
+    cards.forEach(function (c, i) { c.addEventListener("click", function () { tone(i, false, ++run); }); });
+    var all = hear.querySelector(".hear-all");
+    all.hidden = false;
+    all.firstChild.addEventListener("click", function () { tone(0, true, ++run); });
+    // Läuft ein Notenbeispiel an, verstummt der Hörvergleich
+    document.addEventListener("click", function (e) { if (e.target.closest("figure.ex .play") && au) { run++; au.pause(); clear(); } });
+  }
 
   // Teilen: Web Share (Handy), sonst Link kopieren; ohne beides bleibt der Knopf verborgen
   var sb = document.querySelector(".share-btn");
